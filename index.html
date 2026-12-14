@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#f3e4c7">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Salsamelo Mami">
-<title>Salsamelo Mami</title>
+<meta name="apple-mobile-web-app-title" content="Salseamelo Mami">
+<title>Salseamelo Mami</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;600;700&family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lobster&family=DM+Sans:wght@400;600;700&family=Fraunces:opsz,wght@9..144,800&display=swap" rel="stylesheet">
@@ -201,7 +201,7 @@ body .actions .back a{display:inline-flex;align-items:center;min-height:44px}
 }
 
 body.t-salsalo{--ink:#18304e;--muted:#586275;--paper:#fbf5e5;--card:#fffaf0;--accent:#a3293e;--line:#e3d4bf;font-family:'DM Sans',system-ui,sans-serif}
-.t-salsalo header.site{padding:42px 18px 35px;background:#11274c;color:#fff8e9;border:0;isolation:isolate}
+.t-salsalo header.site{position:relative;padding:42px 18px 35px;background:#11274c;color:#fff8e9;border:0;isolation:isolate}
 .t-salsalo header.site h1{font:400 clamp(2.5rem,11vw,4rem)/1.13 Lobster,Georgia,serif;letter-spacing:0;text-shadow:2px 4px #b82d42;transform:rotate(-4deg);overflow-wrap:anywhere;margin:0 auto;max-width:94%}
 .t-salsalo header.site p{color:#ffcb7d;font-style:normal;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin:0 0 10px}
 .t-salsalo #cbBtn{color:#fff8e9;min-height:44px;min-width:44px}.t-salsalo #cbMenu{color:#172f51;text-align:left;z-index:50}
@@ -234,7 +234,7 @@ body.libreta{--ink:#243b50;--muted:#5d5d64;--paper:#f6edda;--card:#fffcf4;--acce
 </style>
 </head>
 <body class="libreta">
-<header class="site"><p lang="es">Cocina dominicana</p><h1 id="siteTitle">Salsamelo Mami</h1></header>
+<header class="site"><p lang="es">Cocina dominicana</p><h1 id="siteTitle">Salseamelo Mami</h1></header>
 <main>
   <div id="app">
     <div id="list">
@@ -253,9 +253,9 @@ body.libreta{--ink:#243b50;--muted:#5d5d64;--paper:#f6edda;--card:#fffcf4;--acce
 </main>
 <script>
 /* ==== SETTINGS ==== */
-const TITLE = "Salsamelo Mami";            // change when the title is chosen
+const TITLE = "Salseamelo Mami";            // change when the title is chosen
 // Curated export only. Never put private intake data or sheet links here.
-const APPROVED_RECIPES_CSV = "";
+const APPROVED_RECIPES_CSV = "Timestamp,Your name,Recipe name,Category,Ingredients,Steps,Story,Hide\n1/1/2000 00:00:00,,Tostones,Side dish,\"Pl\u00e1tanos verdes\nAceite para fre\u00edr\nSal al gusto\",\"1. Pela y corta los pl\u00e1tanos en trozos gruesos.\n2. Fr\u00edelos hasta que est\u00e9n tiernos.\n3. Apl\u00e1stalos y fr\u00edelos otra vez hasta que est\u00e9n crujientes.\",Example recipe,";
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc9AFfOtc8QyHQBH9g5SsJ78KJCB8VFsM8AbrdJjmTFmsdq_g/viewform?usp=header";
 /* Column headings must match the form questions (case-insensitive) */
 const COLS = {name:"your name", title:"recipe name", cat:"category", ing:"ingredients", steps:"steps", story:"story", time:"timestamp", hide:"hide"};
