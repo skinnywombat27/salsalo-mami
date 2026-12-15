@@ -345,9 +345,9 @@ function fitCard(){const r=document.querySelector('.recipe');if(!r)return;r.styl
 window.addEventListener('afterprint',()=>{document.body.classList.remove('print-card');const rr=document.querySelector('.recipe');if(rr){rr.style.width='';rr.style.fontSize=''};const st=document.getElementById('pgsize');if(st)st.textContent=''});
 const styleSel=document.getElementById('style');
 function setStyle(v){document.body.classList.remove('t-card','t-modern','t-rustic','t-salsalo','t-malecon');document.body.classList.add(v);styleSel.value=v;try{localStorage.setItem('salsaloMamiStyle',v)}catch(e){}}
-let saved='t-salsalo';try{saved=localStorage.getItem('salsaloMamiStyle')||'t-salsalo'}catch(e){}
+let saved='t-malecon';try{saved=localStorage.getItem('salsaloMamiStyle')||'t-malecon'}catch(e){}
 const urlStyle=(location.search.match(/style=(t-\w+)/)||[])[1];
-setStyle([...styleSel.options].some(o=>o.value===(urlStyle||saved))?(urlStyle||saved):"t-salsalo");styleSel.onchange=()=>setStyle(styleSel.value);
+setStyle([...styleSel.options].some(o=>o.value===(urlStyle||saved))?(urlStyle||saved):"t-malecon");styleSel.onchange=()=>setStyle(styleSel.value);
 document.getElementById('q').oninput=renderList;document.getElementById('cat').onchange=renderList;
 window.addEventListener('hashchange',route);
 (async()=>{document.title=TITLE;document.getElementById('siteTitle').textContent=TITLE;
