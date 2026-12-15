@@ -220,7 +220,7 @@ body.t-salsalo{--ink:#18304e;--muted:#586275;--paper:#fbf5e5;--card:#fffaf0;--ac
 .t-salsalo .empty{border-radius:16px;background:var(--card);border:1px solid var(--line);margin:0;font-size:1rem;padding:30px 18px;color:var(--ink)}
 #addRecipe{margin-inline-start:auto;color:var(--ink);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px;font-weight:700}#addRecipe[hidden]{display:none}
 @media(max-width:600px){.t-salsalo header.site{padding-top:55px}.t-salsalo .bar select{max-width:100%}.t-salsalo .secs.side{grid-template-columns:1fr;gap:0}}
-@media print{#addRecipe,.recipe-banner .eyebrow{display:none!important}.t-salsalo .recipe{border:0;border-radius:0;background:white;padding:0;box-shadow:none}.t-salsalo .recipe .story{background:white;border:0;padding:0}.t-salsalo .recipe h2{font-size:2rem}.t-salsalo.print-card .recipe h2{font-size:1.7em}.t-salsalo.print-card .recipe h3{font-size:.92em}.t-salsalo.print-card .recipe .paras p{margin:.25em 0}}
+@media print{#addRecipe,.malecon-category,.recipe-banner .eyebrow{display:none!important}.t-salsalo .recipe{border:0;border-radius:0;background:white;padding:0;box-shadow:none}.t-salsalo .recipe .story{background:white;border:0;padding:0}.t-salsalo .recipe h2{font-size:2rem}.t-salsalo.print-card .recipe h2{font-size:1.7em}.t-salsalo.print-card .recipe h3{font-size:.92em}.t-salsalo.print-card .recipe .paras p{margin:.25em 0}}
 
 @media screen{
 body.t-salsalo .recipe{position:relative;padding:0 22px 23px;overflow:hidden}
@@ -233,6 +233,18 @@ body.libreta{--ink:#243b50;--muted:#5d5d64;--paper:#f6edda;--card:#fffcf4;--acce
 .libreta .recipe-banner{background:#f4e6cc;color:#8e3f37;padding:26px 22px 20px}.libreta .recipe-banner:after{content:'';position:absolute;inset:7px 8px;border:1px solid #c6927e;border-radius:6px;z-index:-1}.libreta.t-salsalo .recipe-banner h2{color:#243b50;font:400 2.75rem/1.03 Lobster,Georgia,serif}.libreta.t-salsalo .recipe h3{color:#92463f}.libreta .recipe .meta .tag{color:#7d392f}
 }
 .rosa-marca{display:block;margin:0 auto 8px;width:42px;height:42px;object-fit:contain}
+body.t-malecon{--ink:#183558;--muted:#575664;--paper:#f4efec;--card:#fffdf7;--accent:#a82139;--line:#bbc5d5;font-family:'DM Sans',system-ui,sans-serif}
+@media screen{
+body.t-malecon header.site,body.t-malecon .recipe-banner,body.t-malecon .card{background:#143661 url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20356%20144%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M228%200c31%2039%2056%2079%20131%2069v-68z%22%20fill=%22%23a82139%22/%3E%3Cpath%20d=%22M227%201c34%2043%2060%2074%20129%2062%22%20fill=%22none%22%20stroke=%22%23fff6ea%22%20stroke-opacity=%22.58%22%20stroke-width=%221.5%22/%3E%3Cpath%20d=%22M0%20134c55-15%2086-11%20119%200s68%2014%20114%201%2088-18%20123-2%22%20fill=%22none%22%20stroke=%22%23fbf7ed%22%20stroke-opacity=%22.42%22%20stroke-width=%222%22/%3E%3C/svg%3E') center/100% 100% no-repeat;color:#fff9eb;border-bottom:4px solid #be293a}
+body.t-malecon header.site{padding:32px 16px 30px}body.t-malecon header.site h1{font:400 clamp(2.2rem,10vw,4rem)/1.1 Lobster,Georgia,serif;color:#fff9eb;text-shadow:2px 3px #b82742,3px 5px #b82742;overflow-wrap:anywhere}body.t-malecon header.site p{color:#fff6ef;font:700 .68rem/1.4 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:0 0 7px}
+body.t-malecon .card{display:block;color:#fff9eb;text-decoration:none;padding:19px 19px 21px;border-radius:16px;border-top:0;border-inline:0}body.t-malecon .card:focus-visible{outline:3px solid #a82139;outline-offset:3px}body.t-malecon .card h2,body.t-malecon .recipe-banner h2{font:400 clamp(2.2rem,12vw,3.25rem)/1.02 Lobster,Georgia,serif;color:#fff9eb;letter-spacing:0;text-shadow:2px 3px #b82742,3px 5px #b82742;overflow-wrap:anywhere}body.t-malecon .card .meta,body.t-malecon .card p{color:#fff9eb}
+body.t-malecon .recipe{overflow:hidden;padding:0 19px 18px;border:1px solid #d7dce5;border-radius:17px;background:var(--card);overflow-wrap:anywhere}body.t-malecon .recipe-banner{margin:0 -19px 16px;padding:18px 19px 22px}body.t-malecon .recipe-banner .eyebrow{display:block;margin:0;font:700 .68rem/1.45 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase}body.t-malecon .recipe-banner h2{margin:.15em 0 .22em}body.t-malecon .recipe-banner .ini{font:inherit}
+body.t-malecon .recipe-banner .malecon-category{display:inline-block}body.t-malecon .recipe>.meta .tag{display:none}body.t-malecon .recipe>.meta:empty{display:none}body.t-malecon .tag{background:#fff4eb;color:#8e1933;font-weight:700}body.t-malecon .recipe .story{background:none;border-left:3px solid #b82742;padding:4px 0 4px 9px}body.t-malecon .recipe h3{color:#a8243e;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase}body.t-malecon .recipe li::marker{color:#a8243e;font-weight:700}
+@media(max-width:420px){body.t-malecon .bar input{min-width:0;width:100%}body.t-malecon .secs.side{grid-template-columns:1fr}}
+}
+.malecon-category,.malecon-eyebrow{display:none}
+@media screen{body.t-malecon header.site::before{content:none}body.t-malecon .recipe-banner .eyebrow:not(.malecon-eyebrow){display:none}body.t-malecon .recipe-banner .malecon-eyebrow{display:block}}
+@media screen{body.t-malecon .recipe-banner .malecon-category{display:inline-block}}
 </style>
 </head>
 <body class="libreta">
@@ -243,7 +255,7 @@ body.libreta{--ink:#243b50;--muted:#5d5d64;--paper:#f6edda;--card:#fffcf4;--acce
       <div class="bar">
         <input id="q" aria-label="Buscar recetas" type="search" placeholder="Busca recetas, ingredientes o nombres">
         <select id="cat" aria-label="Categoría de la receta"><option value="">Todas las categorías</option></select>
-        <select id="style" aria-label="Estilo de la receta" title="Estilo"><option value="t-salsalo">Estilo: Libreta de mami</option><option value="t-card">Estilo: Ficha de receta</option><option value="t-modern">Estilo: Moderno</option><option value="t-rustic">Estilo: Rústico</option></select>
+        <select id="style" aria-label="Estilo de la receta" title="Estilo"><option value="t-salsalo">Estilo: Libreta de mami</option><option value="t-malecon">Estilo: Malecón de noche</option><option value="t-card">Estilo: Ficha de receta</option><option value="t-modern">Estilo: Moderno</option><option value="t-rustic">Estilo: Rústico</option></select>
         <button class="ghost" id="printBook">Imprimir o guardar el recetario</button>
         <a id="addRecipe" hidden>Añadir una receta</a>
       </div>
@@ -307,7 +319,7 @@ function blockHTML(items){const out=[];let cur=null;
  return out.map(o=>typeof o==='string'?o:`<${o.t} class="${o.t==='ul'?'blist':'nlist'}">${o.items.map(i=>`<li>${i}</li>`).join("")}</${o.t}>`).join("")}
 function stepsHTML(x){const S=x.ssecs||[];
  return `<div class="stepsecs">${S.map(z=>`<div class="ssec">${z.name?`<h4>${esc(z.name)}</h4>`:""}<div class="paras">${blockHTML(z.items)}</div></div>`).join("")}</div>`}
-function recipeHTML(x){return `<article class="recipe"><div class="recipe-banner"><p class="eyebrow" lang="es">Cocina dominicana</p><h2><span class="ini">${esc(x.title.charAt(0))}</span>${esc(x.title.slice(1))}</h2></div>
+function recipeHTML(x){return `<article class="recipe"><div class="recipe-banner"><p class="eyebrow" lang="es">Cocina dominicana</p><p class="eyebrow malecon-eyebrow">Salseamelo Mami</p><h2><span class="ini">${esc(x.title.charAt(0))}</span>${esc(x.title.slice(1))}</h2>${x.cat?`<span class="tag malecon-category">${esc(x.cat)}</span>`:""}</div>
  <div class="meta">${x.cat?`<span class="tag">${esc(x.cat)}</span>`:""}${x.name?`Compartida por ${esc(x.name)}`:""}</div>
  ${x.story?`<p class="story">${esc(x.story)}</p>`:""}
  <h3>Ingredientes</h3>${ingHTML(x)}
@@ -332,7 +344,7 @@ function printRecipe(card){let st=document.getElementById('pgsize');if(!st){st=d
 function fitCard(){const r=document.querySelector('.recipe');if(!r)return;r.style.width='5.5in';let fs=8.5;r.style.fontSize=fs+'pt';while(r.scrollHeight>3.5*96-4&&fs>5){fs-=.25;r.style.fontSize=fs+'pt'}}
 window.addEventListener('afterprint',()=>{document.body.classList.remove('print-card');const rr=document.querySelector('.recipe');if(rr){rr.style.width='';rr.style.fontSize=''};const st=document.getElementById('pgsize');if(st)st.textContent=''});
 const styleSel=document.getElementById('style');
-function setStyle(v){document.body.classList.remove('t-card','t-modern','t-rustic','t-salsalo');document.body.classList.add(v);styleSel.value=v;try{localStorage.setItem('salsaloMamiStyle',v)}catch(e){}}
+function setStyle(v){document.body.classList.remove('t-card','t-modern','t-rustic','t-salsalo','t-malecon');document.body.classList.add(v);styleSel.value=v;try{localStorage.setItem('salsaloMamiStyle',v)}catch(e){}}
 let saved='t-salsalo';try{saved=localStorage.getItem('salsaloMamiStyle')||'t-salsalo'}catch(e){}
 const urlStyle=(location.search.match(/style=(t-\w+)/)||[])[1];
 setStyle([...styleSel.options].some(o=>o.value===(urlStyle||saved))?(urlStyle||saved):"t-salsalo");styleSel.onchange=()=>setStyle(styleSel.value);
