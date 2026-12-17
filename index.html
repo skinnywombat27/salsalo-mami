@@ -268,8 +268,6 @@ body.t-malecon .recipe-banner .malecon-category{display:inline-block}body.t-male
 <script>
 /* ==== SETTINGS ==== */
 const TITLE = "Salseamelo Mami";            // change when the title is chosen
-// Curated export only. Never put private intake data or sheet links here.
-const APPROVED_RECIPES_CSV = "Marca temporal,Tu nombre,Nombre de la receta,Categoría,Ingredientes,Preparación,Historia,Ocultar\n1/1/2000 00:00:00,,Tostones,Acompañamiento,\"Pl\u00e1tanos verdes\nAceite para fre\u00edr\nSal al gusto\",\"1. Pela y corta los pl\u00e1tanos en trozos gruesos.\n2. Fr\u00edelos hasta que est\u00e9n tiernos.\n3. Apl\u00e1stalos y fr\u00edelos otra vez hasta que est\u00e9n crujientes.\",Receta de ejemplo,";
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc9AFfOtc8QyHQBH9g5SsJ78KJCB8VFsM8AbrdJjmTFmsdq_g/viewform?usp=header&hl=es";
 // Public endpoint serving only approved, sanitized recipes (no intake data).
 const FEED_URL = "https://script.google.com/macros/s/AKfycbyVMCT7Z47fxpiKN6LjvBoHG-EzJ9Q6LxgCWm-VUfH-qd_-YHDOEu1f3qLpQ57hMMQmug/exec";
@@ -354,7 +352,7 @@ document.getElementById('q').oninput=renderList;document.getElementById('cat').o
 window.addEventListener('hashchange',route);
 (async()=>{document.title=TITLE;document.getElementById('siteTitle').textContent=TITLE;
  if(FORM_URL){const a=document.getElementById("addRecipe");a.href=FORM_URL;a.hidden=false;}
- try{let csv=EMPTY; if(APPROVED_RECIPES_CSV)csv=APPROVED_RECIPES_CSV; R=toRecipes(csv)}catch(e){loadError=true;}
+ try{R=toRecipes(EMPTY)}catch(e){loadError=true;}
  const cats=[...new Set(R.map(x=>x.cat).filter(Boolean))].sort();
  document.getElementById('cat').innerHTML='<option value="">Todas las categorías</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join("");
  renderList();route();
