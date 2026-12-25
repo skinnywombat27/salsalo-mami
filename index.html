@@ -166,7 +166,27 @@ body.print-card .recipe .stepsecs .ssec{margin-bottom:0}
 body.print-card .recipe .story{margin-top:3px;padding-top:2px}
 body.print-card .recipe .meta{margin-top:2px;font-size:7pt}
 body.print-card .recipe .meta .tag{padding:0 6px;font-size:6.5pt}
-@media print{.recipe{break-inside:avoid;page-break-inside:avoid}}
+/* Full-page printing: let long recipes flow, but keep entries and labels intact. */
+@media print{
+  body:not(.print-card) .recipe{display:block}
+  body:is(.t-malecon,.t-salsalo):not(.print-card) .recipe{overflow:visible}
+  body:not(.print-card) .recipe .secs:is(.side,.stack){display:block;columns:auto}
+  body:not(.print-card) .recipe ul{columns:auto}
+  body:not(.print-card) .recipe .secs.stack .sec{page-break-inside:auto;break-inside:auto}
+  body:not(.print-card) .recipe li,
+  body:not(.print-card) .recipe .paras p{
+    page-break-inside:avoid;break-inside:avoid;orphans:2;widows:2;
+  }
+  body:not(.print-card) .recipe h2,
+  body:not(.print-card) .recipe h3,
+  body:not(.print-card) .recipe h4{page-break-after:avoid;break-after:avoid}
+  body.t-card:not(.print-card) .recipe h4{display:table}
+  body:not(.print-card) .recipe h4+ul,
+  body:not(.print-card) .recipe h4+.paras,
+  body:not(.print-card) .recipe h4+.paras>:first-child{
+    page-break-before:avoid;break-before:avoid;
+  }
+}
 /* Title initial: keep the whole script capital inside the box (no clipping) */
 body.t-card .recipe h2{line-height:1.2;overflow:visible;padding-top:.7em}
 body.t-card .recipe h2 .ini{display:inline-block;line-height:.9;padding-top:.15em;overflow:visible}
@@ -338,7 +358,24 @@ function buildBook(){const catOf=x=>x.cat||'Otras recetas';const cats=[...new Se
  <section class="toc"><h2>Índice</h2>${groups.map(g=>`<h3>${esc(g.c)}</h3><ol>${g.items.map(x=>`<li>${esc(x.title)} ${`<span class="meta">- ${esc(x.name)}</span>`}</li>`).join("")}</ol>`).join("")}</section>
  ${groups.map(g=>`<section class="cat-divider"><h2>${esc(g.c)}</h2></section>${g.items.map(x=>`<div class="book-recipe">${recipeHTML(x)}</div>`).join("")}`).join("")}`}
 document.getElementById('printBook').onclick=()=>{buildBook();document.body.classList.add('print-book');window.print()};
-window.addEventListener('afterprint',()=>document.body.classList.remove('print-book'));
+/* Preserve recipe-card order when full-page printing uses normal block flow. */
+const printOrder=new Map();
+window.addEventListener('beforeprint',()=>{
+ if(!document.body.classList.contains('t-card')||document.body.classList.contains('print-card'))return;
+ const source=document.body.classList.contains('print-book')?'#book':'#detail';
+ document.querySelectorAll(source+' .recipe').forEach(r=>{
+  if(printOrder.has(r))return;
+  printOrder.set(r,[...r.children]);
+  const meta=r.querySelector('.meta'),story=r.querySelector('.story');
+  if(story)r.append(story);
+  if(meta)r.append(meta);
+ });
+});
+window.addEventListener('afterprint',()=>{
+ printOrder.forEach((children,r)=>r.append(...children));
+ printOrder.clear();
+ document.body.classList.remove('print-book');
+});
 function printRecipe(card){let st=document.getElementById('pgsize');if(!st){st=document.createElement('style');st.id='pgsize';document.head.appendChild(st)}
  st.textContent=card?'@page{size:6in 4in;margin:.25in}':'';document.body.classList.toggle('print-card',!!card);if(card)fitCard();window.print()}
 function fitCard(){const r=document.querySelector('.recipe');if(!r)return;r.style.width='5.5in';let fs=8.5;r.style.fontSize=fs+'pt';while(r.scrollHeight>3.5*96-4&&fs>5){fs-=.25;r.style.fontSize=fs+'pt'}}
